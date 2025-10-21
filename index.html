@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Básico de Word - Parte 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .manual-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2b579a 0%, #1e3d6f 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .word-icon {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background-color: #d83b01;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2b579a;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-left: 6px solid #2b579a;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 12px;
+            font-size: 26px;
+        }
+        
+        h3 {
+            color: #444;
+            margin: 25px 0 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        h3 i {
+            margin-right: 10px;
+            color: #2b579a;
+        }
+        
+        h4 {
+            color: #555;
+            margin: 20px 0 12px;
+            font-size: 18px;
+            padding-left: 15px;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            font-size: 17px;
+            text-align: justify;
+        }
+        
+        .step {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 18px 0;
+            border-left: 4px solid #2b579a;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #2b579a;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .tip {
+            background-color: #e8f4fd;
+            border-left: 4px solid #2b579a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .interface-img {
+            width: 100%;
+            max-width: 900px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .toolbar {
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .tool {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            cursor: default;
+            transition: all 0.2s;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .tool:hover {
+            background-color: #e3f2fd;
+            border-color: #2b579a;
+            transform: translateY(-2px);
+        }
+        
+        .tool i {
+            margin-right: 8px;
+            color: #2b579a;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 30px;
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .next-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2b579a 0%, #1e3d6f 100%);
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 17px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+        
+        .shortcut {
+            display: inline-block;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            margin: 0 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .exercise {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .two-columns {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-card {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #2b579a;
+        }
+        
+        .feature-card h4 {
+            color: #2b579a;
+            margin-top: 0;
+            border-bottom: none;
+            padding-left: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .word-icon {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 0 auto 20px;
+            }
+            
+            .two-columns {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="manual-container">
+        <div class="header">
+            <div class="word-icon">W</div>
+            <h1>Manual Básico de Microsoft Word</h1>
+            <p>Parte 1: Introducción, Interfaz y Funciones Esenciales</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><i class="fas fa-info-circle"></i> Introducción a Microsoft Word</h2>
+                <p>Microsoft Word es el procesador de texto más utilizado a nivel mundial, parte del paquete de Microsoft Office. Permite crear, editar, guardar e imprimir documentos de texto de manera profesional, incorporando imágenes, tablas, gráficos y muchos otros elementos.</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>¿Para qué se utiliza Word?</h4>
+                        <ul>
+                            <li>Creación de documentos académicos (tareas, informes, tesis)</li>
+                            <li>Elaboración de documentos profesionales (cartas, memorandos, informes)</li>
+                            <li>Diseño de folletos, volantes y material publicitario simple</li>
+                            <li>Creación de currículums vitae</li>
+                            <li>Preparación de documentos legales y administrativos</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>Ventajas de usar Word</h4>
+                        <ul>
+                            <li>Interfaz intuitiva y fácil de aprender</li>
+                            <li>Amplia gama de herramientas de formato</li>
+                            <li>Compatible con la mayoría de sistemas operativos</li>
+                            <li>Permite colaboración en tiempo real</li>
+                            <li>Integración con otros programas de Office</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Dato importante:</strong> Word se lanzó por primera vez en 1983 para MS-DOS. La versión para Windows apareció en 1989 y desde entonces ha evolucionado significativamente, añadiendo nuevas funciones con cada versión.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-play-circle"></i> Primeros Pasos con Word</h2>
+                
+                <h3><i class="fas fa-desktop"></i> Iniciar Microsoft Word</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Desde el menú Inicio de Windows:</strong> Haz clic en el botón Inicio (esquina inferior izquierda) y busca "Word" o "Microsoft Word" en la lista de programas.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Desde el escritorio:</strong> Si tienes un acceso directo, haz doble clic en el icono de Word.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Desde la barra de tareas:</strong> Si has anclado Word a la barra de tareas, haz clic en su icono allí.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-file-alt"></i> Crear un Nuevo Documento</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Al abrir Word, se mostrará la pantalla de inicio con varias opciones de plantillas.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Selecciona "Documento en blanco" para comenzar desde cero, o elige una plantilla prediseñada si necesitas un formato específico.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Si ya tienes Word abierto, puedes crear un nuevo documento haciendo clic en "Archivo" > "Nuevo" > "Documento en blanco".
+                    </div>
+                </div>
+                
+                <div class="warning">
+                    <p><strong>Consejo:</strong> Las plantillas pueden ahorrarte mucho tiempo. Word ofrece plantillas para cartas, currículums, informes y muchos otros tipos de documentos con el formato ya preparado.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-window-maximize"></i> Conociendo la Interfaz de Word</h2>
+                <p>La interfaz de Word está diseñada para ser intuitiva, pero conocer sus componentes principales te ayudará a trabajar de manera más eficiente.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4><i class="fas fa-bars"></i> La Cinta de Opciones</h4>
+                        <p>Es la barra horizontal en la parte superior que contiene todas las herramientas organizadas en pestañas temáticas (Inicio, Insertar, Diseño, etc.).</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fas fa-tachometer-alt"></i> Barra de Acceso Rápido</h4>
+                        <p>Pequeña barra en la esquina superior izquierda con iconos para funciones frecuentes como Guardar, Deshacer y Rehacer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fas fa-edit"></i> Área de Trabajo</h4>
+                        <p>La parte blanca central donde escribes y editas tu documento. El cursor parpadeante indica tu posición actual.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fas fa-sliders-h"></i> Barras de Desplazamiento</h4>
+                        <p>Barras vertical y horizontal que te permiten moverte por el documento cuando no cabe completo en la pantalla.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fas fa-ruler"></i> Reglas</h4>
+                        <p>Reglas horizontal y vertical que ayudan a posicionar elementos y configurar márgenes y sangrías.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fas fa-info-circle"></i> Barra de Estado</h4>
+                        <p>En la parte inferior, muestra información como el número de páginas, palabras, idioma y vistas disponibles.</p>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-bars"></i> Explorando las Pestañas Principales</h3>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-home"></i> Inicio</div>
+                    <div class="tool"><i class="fas fa-insert"></i> Insertar</div>
+                    <div class="tool"><i class="fas fa-paint-brush"></i> Diseño</div>
+                    <div class="tool"><i class="fas fa-file-lines"></i> Diseño de Página</div>
+                    <div class="tool"><i class="fas fa-eye"></i> Referencias</div>
+                    <div class="tool"><i class="fas fa-envelope"></i> Correspondencia</div>
+                    <div class="tool"><i class="fas fa-eye"></i> Revisar</div>
+                    <div class="tool"><i class="fas fa-eye"></i> Vista</div>
+                </div>
+                
+                <h4>Pestaña Inicio</h4>
+                <p>Contiene las herramientas más utilizadas para formatear texto: fuente, párrafo, estilos y herramientas de edición básicas.</p>
+                
+                <h4>Pestaña Insertar</h4>
+                <p>Permite añadir elementos a tu documento: páginas, tablas, ilustraciones, encabezados, pies de página, etc.</p>
+                
+                <h4>Pestaña Diseño de Página</h4>
+                <p>Herramientas para configurar la apariencia general del documento: temas, colores, márgenes, orientación, etc.</p>
+                
+                <div class="tip">
+                    <p><strong>Personalización:</strong> Puedes personalizar la cinta de opciones haciendo clic derecho sobre ella y seleccionando "Personalizar la cinta de opciones". Esto te permite añadir o quitar herramientas según tus necesidades.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-keyboard"></i> Funciones Esenciales de Edición</h2>
+                
+                <h3><i class="fas fa-font"></i> Formato de Texto Básico</h3>
+                <p>El formato de texto permite resaltar partes importantes de tu documento y mejorar su legibilidad.</p>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-bold"></i> Negrita</div>
+                    <div class="tool"><i class="fas fa-italic"></i> Cursiva</div>
+                    <div class="tool"><i class="fas fa-underline"></i> Subrayado</div>
+                    <div class="tool"><i class="fas fa-text-height"></i> Tamaño</div>
+                    <div class="tool"><i class="fas fa-font"></i> Fuente</div>
+                    <div class="tool"><i class="fas fa-palette"></i> Color</div>
+                    <div class="tool"><i class="fas fa-highlighter"></i> Resaltado</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Seleccionar texto:</strong> Haz clic y arrastra el cursor sobre el texto que deseas formatear. También puedes hacer doble clic para seleccionar una palabra o triple clic para un párrafo.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Aplicar formato:</strong> Una vez seleccionado el texto, utiliza los botones de la pestaña Inicio para aplicar el formato deseado.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Copiar formato:</strong> Usa el icono "Copiar formato" (pincel) en la pestaña Inicio para aplicar el mismo formato a diferentes partes del texto.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-paragraph"></i> Formato de Párrafo</h3>
+                <p>El formato de párrafo afecta a bloques completos de texto y es esencial para crear documentos bien estructurados.</p>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-align-left"></i> Izquierda</div>
+                    <div class="tool"><i class="fas fa-align-center"></i> Centrado</div>
+                    <div class="tool"><i class="fas fa-align-right"></i> Derecha</div>
+                    <div class="tool"><i class="fas fa-align-justify"></i> Justificado</div>
+                    <div class="tool"><i class="fas fa-indent"></i> Sangría</div>
+                    <div class="tool"><i class="fas fa-outdent"></i> Disminuir Sangría</div>
+                    <div class="tool"><i class="fas fa-list-ul"></i> Viñetas</div>
+                    <div class="tool"><i class="fas fa-list-ol"></i> Numeración</div>
+                </div>
+                
+                <h4>Alineación de párrafo</h4>
+                <ul>
+                    <li><strong>Alineación izquierda:</strong> El texto se alinea con el margen izquierdo (es la opción predeterminada).</li>
+                    <li><strong>Alineación centrada:</strong> El texto se centra entre los márgenes izquierdo y derecho.</li>
+                    <li><strong>Alineación derecha:</strong> El texto se alinea con el margen derecho.</li>
+                    <li><strong>Justificado:</strong> El texto se alinea con ambos márgenes, creando bordes uniformes a izquierda y derecha.</li>
+                </ul>
+                
+                <h4>Interlineado y espaciado</h4>
+                <p>Puedes ajustar el espacio entre líneas y entre párrafos usando las opciones del grupo Párrafo en la pestaña Inicio.</p>
+                
+                <div class="warning">
+                    <p><strong>Consejo profesional:</strong> Para documentos formales, se recomienda usar alineación justificada e interlineado de 1.5 o 2.0 para mejorar la legibilidad.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-save"></i> Guardar y Gestionar Documentos</h2>
+                <p>Guardar tu trabajo correctamente es fundamental para no perderlo. Word ofrece varias opciones para guardar y gestionar documentos.</p>
+                
+                <h3><i class="fas fa-save"></i> Guardar un Documento por Primera Vez</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Haz clic en el icono de disco en la barra de acceso rápido, o ve a "Archivo" > "Guardar".
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        En el cuadro de diálogo que aparece, selecciona la ubicación donde quieres guardar el archivo (OneDrive, Este equipo, o otra ubicación).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Escribe un nombre descriptivo para tu documento en el campo "Nombre de archivo".
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Asegúrate de que el tipo de archivo sea "Documento de Word (*.docx)" (opción predeterminada).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        Haz clic en "Guardar".
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-file-export"></i> Guardar Como</h3>
+                <p>Usa "Guardar como" cuando quieras:</p>
+                <ul>
+                    <li>Crear una copia del documento con otro nombre</li>
+                    <li>Guardar el documento en una ubicación diferente</li>
+                    <li>Cambiar el formato del documento (por ejemplo, a PDF)</li>
+                </ul>
+                
+                <h3><i class="fas fa-history"></i> Guardado Automático y Recuperación</h3>
+                <p>Word guarda automáticamente tu trabajo a intervalos regulares. Si el programa se cierra inesperadamente, al reabrirlo podrás recuperar la versión guardada automáticamente.</p>
+                
+                <div class="tip">
+                    <p><strong>Buenas prácticas:</strong> Guarda tu documento frecuentemente mientras trabajas. Usa nombres descriptivos para tus archivos y organízalos en carpetas temáticas para encontrarlos fácilmente después.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-magic"></i> Atajos de Teclado Esenciales</h2>
+                <p>Los atajos de teclado te permiten realizar acciones rápidamente sin usar el mouse, aumentando tu productividad.</p>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Atajos de Gestión de Documentos</h4>
+                        <ul>
+                            <li><span class="shortcut">Ctrl + G</span> - Guardar documento</li>
+                            <li><span class="shortcut">Ctrl + A</span> - Abrir nuevo documento</li>
+                            <li><span class="shortcut">Ctrl + R</span> - Abrir documento existente</li>
+                            <li><span class="shortcut">Ctrl + P</span> - Imprimir documento</li>
+                            <li><span class="shortcut">Ctrl + W</span> - Cerrar documento</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>Atajos de Edición</h4>
+                        <ul>
+                            <li><span class="shortcut">Ctrl + Z</span> - Deshacer</li>
+                            <li><span class="shortcut">Ctrl + Y</span> - Rehacer</li>
+                            <li><span class="shortcut">Ctrl + X</span> - Cortar</li>
+                            <li><span class="shortcut">Ctrl + C</span> - Copiar</li>
+                            <li><span class="shortcut">Ctrl + V</span> - Pegar</li>
+                            <li><span class="shortcut">Ctrl + A</span> - Seleccionar todo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="two-columns">
+                    <div class="column">
+                        <h4>Atajos de Formato de Texto</h4>
+                        <ul>
+                            <li><span class="shortcut">Ctrl + N</span> - Negrita</li>
+                            <li><span class="shortcut">Ctrl + K</span> - Cursiva</li>
+                            <li><span class="shortcut">Ctrl + S</span> - Subrayado</li>
+                            <li><span class="shortcut">Ctrl + T</span> - Aumentar tamaño de fuente</li>
+                            <li><span class="shortcut">Ctrl + Q</span> - Disminuir tamaño de fuente</li>
+                            <li><span class="shortcut">Ctrl + E</span> - Centrar texto</li>
+                            <li><span class="shortcut">Ctrl + L</span> - Alinear a la izquierda</li>
+                            <li><span class="shortcut">Ctrl + R</span> - Alinear a la derecha</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h4>Atajos de Navegación</h4>
+                        <ul>
+                            <li><span class="shortcut">Inicio</span> - Ir al principio de la línea</li>
+                            <li><span class="shortcut">Fin</span> - Ir al final de la línea</li>
+                            <li><span class="shortcut">Ctrl + Inicio</span> - Ir al principio del documento</li>
+                            <li><span class="shortcut">Ctrl + Fin</span> - Ir al final del documento</li>
+                            <li><span class="shortcut">Ctrl + Flecha arriba/abajo</span> - Desplazarse por párrafos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Productividad:</strong> Intenta memorizar los atajos que uses con más frecuencia. Comienza con 3-4 y ve añadiendo más gradualmente. Notarás cómo tu velocidad de trabajo aumenta significativamente.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-tasks"></i> Ejercicio Práctico Integral</h2>
+                
+                <div class="exercise">
+                    <h3>Crea tu primer documento profesional</h3>
+                    <p>Sigue estos pasos para crear un documento completo que aplique todo lo aprendido en esta primera parte del manual:</p>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Abrir y configurar:</strong> Abre Word y crea un nuevo documento en blanco. Ve a "Diseño de página" > "Márgenes" y selecciona "Normal".
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Título principal:</strong> Escribe "Mi Primer Documento en Word" como título. Selecciona el texto y aplica:
+                            <ul>
+                                <li>Fuente: Arial, tamaño 18, negrita</li>
+                                <li>Alineación: Centrada</li>
+                                <li>Color: Azul oscuro</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Párrafo de introducción:</strong> Escribe un párrafo presentándote (nombre, intereses, etc.). Aplica:
+                            <ul>
+                                <li>Alineación: Justificada</li>
+                                <li>Interlineado: 1.5</li>
+                                <li>Resalta algunas palabras importantes con negrita</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Lista de habilidades:</strong> Crea una lista con viñetas de tus habilidades o intereses. Usa el botón de viñetas en la pestaña Inicio.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Pie de documento:</strong> Al final, escribe "Documento creado el [fecha actual]" en cursiva y alineado a la derecha.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Guardar:</strong> Guarda el documento como "Mi_Primer_Documento_Word.docx" en una carpeta de tu elección.
+                        </div>
+                    </div>
+                    
+                    <p><strong>¡Felicidades!</strong> Has creado tu primer documento profesional en Word aplicando formatos de texto, párrafo, listas y has practicado el guardado correcto del archivo.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Manual Básico de Microsoft Word - Parte 1 | Introducción, Interfaz y Funciones Esenciales</p>
+            <a href="#" class="next-button">Próxima Parte: Trabajo Avanzado con Texto, Imágenes y Tablas</a>
+        </div>
+    </div>
+</body>
+</html>
